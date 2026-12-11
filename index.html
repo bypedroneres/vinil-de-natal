@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Vinil de Natal</title>
+<meta name="description" content="As melhores músicas de Natal girando num toca-discos.">
+<meta name="theme-color" content="#f2671f">
+<link rel="icon" href="/favicon-natal.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/images/favicon-natal.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-natal-32.png">
+<link rel="apple-touch-icon" href="/images/icon-natal-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vinil de Natal">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vinil de Natal">
+<meta property="og:url" content="https://vinil-de-natal.web.app/">
+<meta property="og:title" content="Vinil de Natal">
+<meta property="og:description" content="As melhores músicas de Natal girando num toca-discos.">
+<meta property="og:image" content="https://vinil-de-natal.web.app/images/social.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toca-discos com um vinil de rótulo natalino sobre fundo vermelho e o texto Vinil de Natal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vinil de Natal">
+<meta name="twitter:description" content="As melhores músicas de Natal girando num toca-discos.">
+<meta name="twitter:image" content="https://vinil-de-natal.web.app/images/social.png?v=3">
+<style>
+/* tudo em rem (1rem = 16px). O palco do disco usa uma grade de 25rem × 40rem e é escalado por JS. */
+:root{
+  --bg:#f2671f; --ink:#141414; --sub:rgba(20,20,20,.62); --btn:#2a2a2a; --btnInk:#f4f1ea;
+  --arm1:#9d9d9d; --arm2:#f2f2f2; --arm3:#8a8a8a; --head:#121212; --head2:#2c2c2c;
+  --pad:1.625rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);transition:background .5s,color .5s;
+  font-family:"Helvetica Neue",Helvetica,-apple-system,sans-serif;display:flex;justify-content:center}
+button,input{font:inherit;color:inherit}
+
+
+/* ================= MOBILE (padrão): igual à referência, altura exata da tela ================= */
+.app{position:relative;width:100%;max-width:30rem;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.deck{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:51.75rem;height:30rem;transform-origin:0 0}
+.side{flex:0 0 auto;padding:0 var(--pad) calc(1.75rem + env(safe-area-inset-bottom))}
+/* perfil (canto superior direito) */
+.prof{position:fixed;top:calc(1.1rem + env(safe-area-inset-top));right:calc(var(--pad) + env(safe-area-inset-right));z-index:20;
+  width:2.5rem;height:2.5rem;border-radius:50%;border:0;padding:0;cursor:pointer;overflow:visible;
+  background:color-mix(in srgb,var(--ink) 12%,var(--bg));color:var(--ink);display:grid;place-items:center;
+  box-shadow:0 .35rem .9rem -.25rem rgba(0,0,0,.35);transition:transform .15s}
+.prof:active{transform:scale(.92)}
+.prof img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.prof img[hidden],.prof svg[hidden],.prof .dot[hidden]{display:none}
+.prof svg{width:1.25rem;height:1.25rem;fill:currentColor;opacity:.75}
+.prof .dot{position:absolute;right:-.05rem;bottom:-.05rem;width:.8rem;height:.8rem;border-radius:50%;background:#1ed760;border:.15rem solid var(--bg)}
+.pf{display:flex;align-items:center;gap:1rem;margin:.25rem 0 1.25rem}
+.pf img,.pf .ph{width:4rem;height:4rem;border-radius:50%;object-fit:cover;flex:0 0 auto;background:color-mix(in srgb,var(--ink) 12%,var(--bg));display:grid;place-items:center}
+.pf .ph svg{width:1.9rem;height:1.9rem;fill:var(--ink);opacity:.6}
+.pf b{display:block;font-size:1.125rem;font-weight:800}
+.pf span{color:var(--sub);font-size:.875rem;word-break:break-all}
+.kv{list-style:none;margin:0 0 1.25rem;border-top:.0625rem solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.kv li{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:.0625rem solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:.875rem}
+.kv li span:first-child{color:var(--sub)}
+.kv li span:last-child{text-align:right}
+.lnk{border:0;background:none;cursor:pointer;color:var(--ink);font-size:.8125rem;text-decoration:underline;padding:0;margin-left:.4rem}
+.wide{width:100%;padding:.85rem 1rem;border-radius:1.375rem;font-size:.875rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.wide svg{width:1.1rem;height:1.1rem;fill:#1ed760}
+
+.b3d{border:none;cursor:pointer;background:var(--btn);color:var(--btnInk);transition:transform .1s,opacity .2s}
+.b3d:hover{opacity:.9}
+.b3d:active{transform:scale(.94)}
+
+/* disco (coordenadas do palco: 1rem = 16 unidades) */
+.vinyl{position:absolute;left:15.625rem;top:.625rem;width:28.75rem;height:28.75rem;border-radius:50%;z-index:1;
+  box-shadow:0 1.5rem 2.6rem -1.1rem rgba(0,0,0,.6),0 .25rem .6rem rgba(0,0,0,.3);
+  transform:translateX(-15rem);transition:transform 1.1s cubic-bezier(.45,.05,.25,1)}
+.playing .vinyl{transform:none}
+/* só o disco gira; sulcos e reflexos ficam parados como num disco de verdade (a luz não gira junto) */
+.disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle closest-side,#151515 0 27%,#0b0b0b 27.5% 97%,#050505 98.5%,#000 100%);
+  animation:spin 1.8s linear infinite;animation-play-state:paused}
+.playing .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grooves,.sheen,.gw,.glint{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+/* microssulcos + intervalos lisos entre as faixas; área lisa perto do rótulo e borda lisa */
+.grooves{background:
+  radial-gradient(circle closest-side,transparent 0 45.6%,rgba(255,255,255,.07) 45.8%,rgba(0,0,0,.6) 46.1% 46.7%,transparent 47%,
+    transparent 57.6%,rgba(255,255,255,.07) 57.8%,rgba(0,0,0,.6) 58.1% 58.6%,transparent 58.9%,
+    transparent 68.6%,rgba(255,255,255,.07) 68.8%,rgba(0,0,0,.6) 69.1% 69.7%,transparent 70%,
+    transparent 81.6%,rgba(255,255,255,.07) 81.8%,rgba(0,0,0,.6) 82.1% 82.6%,transparent 82.9%),
+  repeating-radial-gradient(circle closest-side,rgba(255,255,255,.035),transparent .07rem,rgba(255,255,255,.035) .14rem);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 27%,#000 27.6% 96.6%,transparent 97%);
+  mask:radial-gradient(circle closest-side,transparent 0 27%,#000 27.6% 96.6%,transparent 97%)}
+/* dois reflexos largos e suaves (como na foto) */
+.sheen{background:conic-gradient(from 0deg,transparent 0 100deg,rgba(255,255,255,.08) 120deg,rgba(255,255,255,.17) 136deg,rgba(255,255,255,.08) 152deg,transparent 172deg 282deg,
+    rgba(255,255,255,.1) 302deg,rgba(255,255,255,.22) 318deg,rgba(255,255,255,.1) 334deg,transparent 354deg);
+  filter:blur(.15rem);
+  -webkit-mask:radial-gradient(circle closest-side,transparent 0 20%,#000 21% 99%,transparent 100%);
+  mask:radial-gradient(circle closest-side,transparent 0 20%,#000 21% 99%,transparent 100%)}
+/* os sulcos brilham só dentro dos reflexos */
+.gw{-webkit-mask:radial-gradient(circle closest-side,transparent 0 27.5%,#000 28% 96.5%,transparent 97%);
+  mask:radial-gradient(circle closest-side,transparent 0 27.5%,#000 28% 96.5%,transparent 97%)}
+.glint{background:repeating-radial-gradient(circle closest-side,rgba(255,255,255,.14),transparent .07rem,rgba(255,255,255,.14) .14rem);
+  -webkit-mask:conic-gradient(from 0deg,transparent 0 112deg,#000 136deg,transparent 160deg 294deg,#000 318deg,transparent 342deg);
+  mask:conic-gradient(from 0deg,transparent 0 112deg,#000 136deg,transparent 160deg 294deg,#000 318deg,transparent 342deg)}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 0 .06rem rgba(0,0,0,.9),inset 0 0 0 .14rem rgba(255,255,255,.06)}
+body[data-v="marmore"] .disc{background:
+  radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.55),transparent 35%),
+  radial-gradient(ellipse at 70% 75%,rgba(150,190,140,.9),transparent 45%),
+  conic-gradient(from 40deg,#b9d3a8,#e7efd9,#9ebf8c,#d5e6c6,#a9c796,#eef4e4,#b9d3a8)}
+body[data-v="neve"] .disc{background:conic-gradient(from 0deg,#fff,#e9eef2,#fff,#dde5eb,#fff,#f1f4f6,#fff)}
+body[data-v="vermelho"] .disc{background:radial-gradient(circle,#d23a34,#861816 75%)}
+body[data-v="rosa"] .disc{background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.5),transparent 40%),conic-gradient(#f6b8c8,#fde3ea,#f0a2b8,#fbd2dd,#f6b8c8)}
+body[data-v="azul"] .disc{background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.45),transparent 40%),conic-gradient(#8fb6e8,#d6e6fa,#6f9ddb,#bcd5f4,#8fb6e8)}
+body[data-v="ouro"] .disc{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9) 0 .0375rem,transparent .0625rem) 0 0/.4375rem .4375rem,radial-gradient(circle,#dcae4e,#8a6119 78%)}
+body[data-v="lilas"] .disc{background:radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.45),transparent 40%),conic-gradient(#b9a6e6,#e6defa,#a48fdc,#d3c7f4,#b9a6e6)}
+body[data-v="marmore"] .grooves,body[data-v="neve"] .grooves,body[data-v="rosa"] .grooves,body[data-v="azul"] .grooves,body[data-v="lilas"] .grooves{background:repeating-radial-gradient(circle,transparent 0 .0875rem,rgba(0,0,0,.05) .1rem .13125rem)}
+/* rótulo do disco: uma cor só, tirada da capa */
+@property --c1{syntax:"<color>";inherits:false;initial-value:#d9d4cb}
+@property --c2{syntax:"<color>";inherits:false;initial-value:#a9a197}
+@property --c3{syntax:"<color>";inherits:false;initial-value:#efebe4}
+.label{position:absolute;left:31%;top:31%;width:38%;height:38%;border-radius:50%;overflow:hidden;
+  background:var(--c1);
+  transition:--c1 .9s;
+  box-shadow:inset 0 0 0 .07rem rgba(0,0,0,.25)}
+.lt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--lc,#1a1a1a);fill:currentColor}
+.ltT{font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.ltA{font-weight:500;letter-spacing:.08em;opacity:.8}
+.rpm{font-size:3.4px;font-weight:700;letter-spacing:.14em;opacity:.7}
+.label::before{content:"";position:absolute;inset:16%;border-radius:50%;border:.04rem solid rgba(255,255,255,.28);box-shadow:0 0 0 .5rem rgba(0,0,0,.04)}
+.label::after{content:"";position:absolute;left:50%;top:50%;width:.75rem;height:.75rem;margin:-.375rem;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0 12%,#d4d4d4 30%,#8c8c8c 70%,#5a5a5a);box-shadow:0 .08rem .18rem rgba(0,0,0,.55)}
+
+/* braço (modelo da referência: caixa de vidro fixa + braço que gira) */
+/* capa grande à esquerda; o disco sai de trás dela */
+.sleeve{position:absolute;left:0;top:0;width:30rem;height:30rem;z-index:4;border-radius:.5rem;overflow:hidden;
+  background:#cfcac2 center/cover no-repeat;
+  box-shadow:0 1.6rem 2.6rem -1.2rem rgba(0,0,0,.55),0 .2rem .5rem rgba(0,0,0,.22)}
+/* a capa do Spotify aparece como veio: sem brilho, texto ou moldura por cima */
+.sleeve.empty{background:radial-gradient(circle at 30% 25%,#d8333d,#8d1420 75%)}
+.sleeve.empty::before{content:"🎄\A VINIL DE NATAL";white-space:pre;position:absolute;left:1.75rem;bottom:1.5rem;
+  color:#fff6ec;font-size:1.5rem;font-weight:800;letter-spacing:.04em;line-height:1.5}
+
+/* braço realista: base fixa, descanso e braço cromado que gira */
+.housing{position:absolute;left:45.375rem;top:1rem;width:5.75rem;height:16.25rem;border-radius:2.875rem;z-index:2;pointer-events:none;
+  background:rgba(255,255,255,.1);border:.075rem solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.pbase{position:absolute;left:46.25rem;top:3rem;width:4rem;height:4rem;border-radius:50%;z-index:2;
+  background:radial-gradient(circle,#efefef 0 26%,#8f8f8f 27% 30%,#d6d6d6 31% 56%,#6d6d6d 57% 60%,#2b2b2b 61% 100%);
+  box-shadow:0 .35rem .7rem rgba(0,0,0,.35),inset 0 0 0 .06rem rgba(255,255,255,.15)}
+.knob{position:absolute;left:49.5rem;top:6.5rem;width:.9rem;height:.9rem;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#fafafa,#a8a8a8 55%,#5e5e5e);box-shadow:0 .15rem .3rem rgba(0,0,0,.35)}
+.rest{position:absolute;left:48rem;top:15.35rem;width:1.1rem;height:1.1rem;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#3a3a3a,#111 70%);box-shadow:0 .2rem .35rem rgba(0,0,0,.4)}
+.arm{position:absolute;left:48.25rem;top:5rem;width:0;height:0;transition:transform .9s cubic-bezier(.45,.05,.25,1);z-index:3;pointer-events:none}
+.armsvg{position:absolute;left:-3.75rem;top:-5rem;width:7.5rem;height:25rem;overflow:visible;
+  transform-origin:3.75rem 5rem;transition:transform .35s ease,filter .35s ease}
+.arm.lift .armsvg{transform:scale(1.045);filter:drop-shadow(.35rem .6rem .4rem rgba(0,0,0,.18))}
+
+/* texto */
+.meta{text-align:left}
+.title{font-size:1.25rem;font-weight:800;letter-spacing:.01em;text-transform:uppercase;line-height:1.15;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.onsp{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.75rem;font-weight:600;letter-spacing:.02em;color:var(--ink);text-decoration:none;opacity:.85}
+.onsp[hidden]{display:none}
+.onsp:hover{opacity:1;text-decoration:underline}
+.onsp svg{width:1.1rem;height:1.1rem;fill:#1ed760;flex:0 0 auto}
+.artist{font-size:.9375rem;font-weight:300;color:var(--sub);margin-top:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.1em}
+.prog{margin-top:1.125rem;height:.1875rem;border-radius:.125rem;background:color-mix(in srgb,var(--ink) 18%,transparent);position:relative}
+.prog div{position:absolute;inset:0 auto 0 0;width:0;border-radius:.125rem;background:var(--ink)}
+
+/* botões: pílula com pequena sombra e o símbolo embaixo */
+.controls{margin-top:1.75rem;display:flex;justify-content:space-between;align-items:center}
+.skips{display:flex;gap:1.125rem}
+.ctl{background:none;border:0;padding:0;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:.6875rem}
+.ctl .pill{display:block;width:4.125rem;height:1.875rem;border-radius:.9375rem;background:var(--btn);
+  box-shadow:0 .375rem .625rem -.25rem rgba(0,0,0,.45),inset 0 .0625rem 0 rgba(255,255,255,.1);transition:transform .12s,box-shadow .12s}
+.ctl:active .pill{transform:translateY(.125rem);box-shadow:0 .125rem .3125rem -.125rem rgba(0,0,0,.45),inset 0 .0625rem 0 rgba(255,255,255,.1)}
+.ctl .lab{font-size:.625rem;font-weight:500;letter-spacing:.08em;line-height:.75rem;opacity:.85}
+.ctl svg{width:.6875rem;height:.75rem;fill:currentColor;opacity:.85}
+.toast{font-size:.75rem;color:var(--sub);text-align:center;min-height:.9375rem;margin-top:.5rem}
+
+/* ================= DESKTOP: disco inteiro à esquerda, texto e botões à direita ================= */
+@media (min-width:56rem) and (min-height:30rem){
+  .app{max-width:78rem;flex-direction:row;align-items:center;gap:3rem;padding:0 3rem}
+  .deck{flex:1 1 auto;height:100%;overflow:visible}
+  .side{flex:0 0 22rem;padding:0;display:flex;flex-direction:column}
+  .title{font-size:1.75rem}
+  .artist{font-size:1.0625rem}
+  .controls{margin-top:2.5rem}
+  .ctl .pill{width:4.75rem;height:2.125rem;border-radius:1.0625rem}
+  .ctl .lab{font-size:.6875rem}
+}
+/* tela de configuração do Spotify (cada pessoa usa o próprio Client ID) */
+.setup{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.setup[hidden]{display:none}
+.card{position:relative;width:100%;max-width:31rem;max-height:calc(100dvh - 2rem);overflow:auto;border-radius:1.25rem;
+  padding:1.75rem 1.5rem 1.5rem;background:var(--bg);color:var(--ink);font-size:.9375rem;line-height:1.45;
+  box-shadow:0 1.5rem 3rem -1rem rgba(0,0,0,.5)}
+.card h2{font-size:1.25rem;font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin-bottom:.5rem;padding-right:2rem}
+.card p{color:var(--sub)}
+.card ol{margin:1rem 0 1.25rem 1.2rem}
+.card li{margin:.55rem 0;padding-left:.2rem}
+.card a{color:inherit;font-weight:700}
+.card code{font:500 .8125rem ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--ink) 10%,var(--bg));padding:.3rem .5rem;border-radius:.4rem;word-break:break-all}
+.uri{display:flex;align-items:center;gap:.5rem;margin-top:.4rem}
+.uri button,.x{border:0;background:none;cursor:pointer;font-size:.75rem;letter-spacing:.06em;color:var(--sub);text-decoration:underline}
+.x{position:absolute;top:1rem;right:1rem;font-size:1.5rem;text-decoration:none;line-height:1}
+.card .row{display:flex;gap:.5rem}
+.card .row input{flex:1;min-width:0;padding:.6875rem .875rem;border-radius:1.375rem;border:none;font-size:1rem;
+  background:color-mix(in srgb,var(--ink) 12%,var(--bg));color:var(--ink);font-family:ui-monospace,Menlo,monospace}
+.card .row button{padding:0 1rem;border-radius:1.375rem;font-size:.8125rem;font-weight:700}
+.card .fine{font-size:.75rem;margin-top:1rem}
+@media print{.prof{display:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="deck" id="deck">
+    <div class="stage" id="stage">
+      <div class="sleeve empty" id="sleeve"></div>
+      <div class="vinyl"><div class="disc"><div class="label" id="label"><svg class="lt" viewBox="0 0 100 100" aria-hidden="true">
+<defs><path id="arcTop" d="M23 50a27 27 0 1 1 54 0"/><path id="arcBot" d="M19 50a31 31 0 0 0 62 0"/></defs>
+<text id="ltTx" class="ltT" font-size="6.5"><textPath href="#arcTop" startOffset="50%" text-anchor="middle" id="ltT"></textPath></text>
+<text class="ltA" font-size="4.6"><textPath href="#arcBot" startOffset="50%" text-anchor="middle" id="ltA"></textPath></text>
+<text class="rpm" x="50" y="65" text-anchor="middle">33⅓ RPM</text>
+</svg></div></div><div class="grooves"></div><div class="sheen"></div><div class="gw"><div class="glint"></div></div></div>
+      <div class="housing"></div><div class="pbase"></div><div class="knob"></div><div class="rest"></div>
+      <div class="arm" id="arm"><svg class="armsvg" viewBox="-60 -80 120 400" width="120" height="400" aria-hidden="true"><defs>
+<linearGradient id="arTube" x1="0" x2="1"><stop offset="0" style="stop-color:var(--arm3)"/><stop offset=".3" style="stop-color:var(--arm2)"/><stop offset=".52" style="stop-color:var(--arm1)"/><stop offset=".74" style="stop-color:var(--arm2)"/><stop offset="1" style="stop-color:var(--arm3)"/></linearGradient>
+<linearGradient id="arCw" x1="0" x2="1"><stop offset="0" stop-color="#5c5c5c"/><stop offset=".28" stop-color="#e9e9e9"/><stop offset=".45" stop-color="#9c9c9c"/><stop offset=".7" stop-color="#f7f7f7"/><stop offset="1" stop-color="#6a6a6a"/></linearGradient>
+<linearGradient id="arHead" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".38" stop-color="#ececec"/><stop offset=".6" stop-color="#b4b4b4"/><stop offset=".82" stop-color="#dcdcdc"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient>
+<radialGradient id="arCap" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#d0d0d0"/><stop offset=".8" stop-color="#7a7a7a"/><stop offset="1" stop-color="#4f4f4f"/></radialGradient>
+<filter id="arsh" x="-80%" y="-20%" width="260%" height="150%"><feDropShadow dx="6" dy="10" stdDeviation="4" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<g filter="url(#arsh)">
+<rect x="-13" y="-68" width="26" height="7" rx="3" style="fill:var(--head2)"/>
+<rect x="-15" y="-63" width="30" height="40" rx="5" fill="url(#arCw)"/>
+<path d="M-15 -55h30M-15 -50h30M-15 -45h30" stroke="#000" stroke-opacity=".22" stroke-width=".8"/>
+<rect x="-4" y="-25" width="8" height="25" fill="url(#arTube)"/>
+<rect x="-3.5" y="0" width="7" height="252" rx="3.5" fill="url(#arTube)"/>
+<rect x="-5" y="234" width="10" height="18" rx="2" style="fill:var(--head)"/>
+<circle r="13" fill="url(#arCap)"/><circle r="13" fill="none" stroke="#000" stroke-opacity=".3" stroke-width=".8"/><circle r="4" fill="#3a3a3a"/>
+<g transform="translate(0 250) rotate(28)">
+<rect x="-12" y="2" width="24" height="50" rx="3" fill="url(#arHead)"/>
+<rect x="-7.5" y="9" width="2" height="13" rx="1" fill="#000" fill-opacity=".35"/><rect x="5.5" y="9" width="2" height="13" rx="1" fill="#000" fill-opacity=".35"/>
+<path d="M12 7 L29 2.5 L30 6.5 L12 13 Z" fill="url(#arHead)"/>
+<rect x="-9" y="25" width="18" height="25" rx="2" style="fill:var(--head)"/>
+<rect x="-9" y="25" width="18" height="3" rx="1.5" fill="#fff" fill-opacity=".14"/>
+<rect x="-1" y="50" width="2" height="5" fill="#1a1a1a"/>
+</g>
+</g></svg></div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="meta">
+    <div class="title" id="title">Conecte o Spotify</div>
+    <div class="artist" id="artist">Toque no perfil para começar</div>
+    <a class="onsp" id="onsp" href="https://open.spotify.com/" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span>Abrir no Spotify</span></a>
+    <div class="prog" id="prog"><div id="bar"></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="ctl" id="play"><span class="pill"></span><span class="lab" id="playTxt">PLAY</span></button>
+    <div class="skips">
+      <button class="ctl" id="prev" aria-label="Anterior"><span class="pill"></span><svg viewBox="0 0 24 24"><path d="M5 4h3.2v16H5zM20 4v16L9.5 12z"/></svg></button>
+      <button class="ctl" id="next" aria-label="Próxima"><span class="pill"></span><svg viewBox="0 0 24 24"><path d="M15.8 4H19v16h-3.2zM4 4v16l10.5-8z"/></svg></button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  </div>
+</div>
+
+<button class="prof" id="prof" aria-label="Perfil"><img id="profImg" alt="" hidden><svg id="profIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v1.5c0 .83.67 1.5 1.5 1.5h13c.83 0 1.5-.67 1.5-1.5V19c0-2.76-3.58-5-8-5z"/></svg><i class="dot" id="profDot" hidden></i></button>
+
+<div class="setup" id="profile" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="profT">
+  <button class="x" id="profX" aria-label="Fechar">×</button>
+  <div id="profBody"></div>
+</div></div>
+
+<div class="setup" id="setup" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="setupT">
+  <button class="x" id="setupX" aria-label="Fechar">×</button>
+  <h2 id="setupT">Conecte o seu Spotify</h2>
+  <p>Para tocar pelo Spotify, cada pessoa usa o próprio app de desenvolvedor do Spotify. É grátis, leva uns 2 minutos e assim ninguém usa a conta de outra pessoa.</p>
+  <ol>
+    <li>Abra o <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">painel de desenvolvedor do Spotify</a> e entre com a sua conta do Spotify.</li>
+    <li>Clique em <b>Create app</b>. Nome e descrição podem ser qualquer coisa (por exemplo, “Meu Vinil”).</li>
+    <li>Em <b>Redirect URIs</b>, cole exatamente este endereço e clique em <b>Add</b>:
+      <span class="uri"><code id="setupUri"></code><button id="copyUri" type="button">copiar</button></span></li>
+    <li>Em “Which API/SDKs are you planning to use?”, marque <b>Web API</b> e <b>Web Playback SDK</b>. Aceite os termos e clique em <b>Save</b>.</li>
+    <li>No app criado, abra <b>Settings</b>, copie o <b>Client ID</b> e cole aqui:</li>
+  </ol>
+  <div class="row"><input id="cid" placeholder="Seu Client ID" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="b3d" id="cidSave" type="button">Conectar</button></div>
+  <p class="fine">Privacidade: este site não tem servidor e não coleta nada seu. O Client ID e o login ficam só neste navegador, e você pode apagá-los a qualquer momento no seu perfil. Leia a <a href="/privacy.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
+  <p class="fine">O Client ID fica salvo só neste navegador. Para a música tocar aqui no computador é preciso ter Spotify Premium; sem Premium (ou no celular), o vinil mostra o que estiver tocando no seu app do Spotify.</p>
+  <p class="fine">Projeto educacional, gratuito e sem fins lucrativos. Não é afiliado, patrocinado nem aprovado pelo Spotify. Spotify é uma marca registrada da Spotify AB.</p>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const deck=$("deck"), stage=$("stage"), arm=$("arm");
+let playing=false, cur=0, dur=0;
+
+/* capa: vai para a capa grande; fundo e rótulo usam as cores que mais aparecem nela */
+const DEF_PAL=[[231,234,238],[217,212,203]];
+let artSeq=0;
+// fundo = cor mais presente na capa; rótulo do disco = a segunda (uma cor só, sem degradê)
+function setPal(p){ applyBg(p[0]); const c=p[1]||p[0], l=$("label").style;
+  l.setProperty("--c1",`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`);
+  l.setProperty("--lc",(.299*c[0]+.587*c[1]+.114*c[2])>150?"#1a1a1a":"#f5f3ef"); }
+/* texto curvo no rótulo: o título vai no arco de cima e o artista no de baixo */
+function fitArc(t,max,arc){ t=(t||"").toUpperCase(); const fs=Math.min(max,Math.max(4,arc/(t.length*.68||1)));
+  const room=Math.floor(arc/(fs*.68)); return [t.length>room?t.slice(0,room-1).trim()+"…":t, fs]; }
+function setLabelText(title,artist){
+  const [t,fs]=fitArc(title,6.5,80); $("ltT").textContent=t; $("ltTx").setAttribute("font-size",fs.toFixed(2));
+  const [a]=fitArc(artist,4.6,90); $("ltA").textContent=a; }
+function clearArt(){ setLabelText("Vinil de Natal",""); artSeq++; $("sleeve").className="sleeve empty"; $("sleeve").style.backgroundImage=""; setPal(DEF_PAL); }
+function showArt(url,mode){
+  const n=++artSeq;
+  const done=(img,pal)=>{ if(n!==artSeq) return; const sl=$("sleeve"); sl.style.backgroundImage=`url("${img.src}")`; sl.className="sleeve "+mode; setPal(pal||DEF_PAL); };
+  const img=new Image(); img.crossOrigin="anonymous";
+  img.onload=()=>done(img,palette(img));
+  img.onerror=()=>{ const i2=new Image(); i2.onload=()=>done(i2,null); i2.src=url; };
+  img.src=url;
+}
+function palette(img){
+  try{
+    const N=48, c=document.createElement("canvas"); c.width=c.height=N;
+    const x=c.getContext("2d",{willReadFrequently:true});
+    x.drawImage(img,0,0,N,N);
+    const d=x.getImageData(0,0,N,N).data, B=new Map();
+    for(let i=0;i<d.length;i+=4){ const r=d[i],g=d[i+1],b=d[i+2], k=(r>>5)<<6|(g>>5)<<3|(b>>5);
+      let e=B.get(k); if(!e) B.set(k,e={r:0,g:0,b:0,n:0}); e.r+=r; e.g+=g; e.b+=b; e.n++; }
+    const L=[...B.values()].map(e=>{ const r=e.r/e.n,g=e.g/e.n,b=e.b/e.n,mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      return {r,g,b,score:e.n*(1+(mx?(mx-mn)/mx:0)*.25)}; }).sort((a,b)=>b.score-a.score);
+    const out=[];
+    for(const c of L){ if(out.every(o=>Math.hypot(o.r-c.r,o.g-c.g,o.b-c.b)>70)) out.push(c); if(out.length===3) break; }
+    if(!out.length) return null;
+    while(out.length<3){ const f=out[0], lt=out.length===1; // capa de uma cor só: usa um tom mais claro e um mais escuro
+      out.push(lt?{r:f.r+(255-f.r)*.4,g:f.g+(255-f.g)*.4,b:f.b+(255-f.b)*.4}:{r:f.r*.55,g:f.g*.55,b:f.b*.55}); }
+    return out.map(c=>[c.r,c.g,c.b]);
+  }catch(_){ return null; }
+}
+/* ---------- tonearm ---------- */
+const PX=772, PY=80, OX=-24.9, OY=296.8, CX=480, CY=240, R_OUT=212, R_IN=110, A_REST=-2;
+const tip=t=>{const r=t*Math.PI/180,c=Math.cos(r),s=Math.sin(r); return [PX+OX*c-OY*s, PY+OX*s+OY*c];};
+const radiusAt=t=>{const [x,y]=tip(t); return Math.hypot(x-CX,y-CY);};
+function angleFor(rad){ let best=0,bd=1e9; for(let t=0;t<=80;t+=.1){const d=Math.abs(radiusAt(t)-rad); if(d<bd){bd=d;best=t}} return best; }
+const A_OUT=angleFor(R_OUT), A_IN=angleFor(R_IN);
+let armAngle=A_REST;
+function setArm(t){ armAngle=t; arm.style.transform=`rotate(${t}deg)`; }
+/* braço: só vai até o disco quando toca e volta quando pausa (posição fixa) */
+function placeArm(){ if(swinging) return; setArm(playing?A_OUT:A_REST); }
+/* troca de música: a agulha levanta, o braço vai até o descanso e volta para o começo do disco */
+let swinging=false;
+function swingArm(){
+  if(swinging||!playing) return;
+  swinging=true; arm.classList.add("lift");
+  setTimeout(()=>setArm(A_REST),250);
+  setTimeout(()=>{ setArm(playing?A_OUT:A_REST); },1350);
+  setTimeout(()=>{ arm.classList.remove("lift"); swinging=false; placeArm(); },2350);
+}
+const desk=matchMedia("(min-width:56rem) and (min-height:30rem)");
+function layout(){
+  const W=deck.clientWidth,H=deck.clientHeight,SW=stage.offsetWidth,SH=stage.offsetHeight;
+  if(!W||!H) return;
+  const s=Math.min(W/SW,H/SH)*(desk.matches?1:.92);
+  stage.style.transform=`translate(${(W-SW*s)/2}px,${(H-SH*s)/2}px) scale(${s})`;
+}
+new ResizeObserver(layout).observe(deck); desk.addEventListener("change",layout);
+
+/* ---------- controls ---------- */
+function render(){
+  deck.classList.toggle("playing",playing);
+  $("playTxt").textContent=playing?"PAUSE":"PLAY";
+  $("play").classList.toggle("on",playing);
+  placeArm();
+}
+$("play").onclick=()=>src==="sp"?spCmd("toggle"):openSetup();
+$("next").onclick=()=>{ if(src!=="sp") return openSetup(); swingArm(); spCmd("next"); };
+$("prev").onclick=()=>{ if(src!=="sp") return openSetup(); swingArm(); spCmd("prev"); };
+/* fundo: a cor que mais aparece na capa; texto e botões escolhem claro ou escuro para dar contraste */
+const DEF_BG=[231,234,238];
+function applyBg(rgb){
+  let [r,g,b]=rgb;
+  const lin=v=>{ v/=255; return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4); };
+  let L=.2126*lin(r)+.7152*lin(g)+.0722*lin(b);
+  if(L<.012){ const k=.1; r+=(255-r)*k; g+=(255-g)*k; b+=(255-b)*k; L=.02; } // quase preto: clareia um pouco para o disco preto continuar visível
+  const bg=`rgb(${r|0},${g|0},${b|0})`, dark=L>.32, s=document.body.style;
+  const ink=dark?"#141414":"#f5f3ef";
+  s.setProperty("--bg",bg); s.setProperty("--ink",ink); s.setProperty("--sub",dark?"rgba(20,20,20,.62)":"rgba(245,243,239,.66)");
+  s.setProperty("--btn",dark?"#1d1d1d":"#f5f3ef"); s.setProperty("--btnInk",bg);
+  document.querySelector('meta[name="theme-color"]').content=bg;
+}
+applyBg(DEF_BG);
+/* sem zoom de pinça nem toque duplo (o iOS ignora user-scalable) */
+["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{ if(e.touches.length>1) e.preventDefault(); },{passive:false});
+let lastTouch=0;
+document.addEventListener("touchend",e=>{ const n=Date.now(); if(n-lastTouch<300&&!e.target.closest("input")) e.preventDefault(); lastTouch=n; },{passive:false});
+/* ---------- Spotify (login PKCE no navegador, sem servidor) ----------
+   Premium no computador: o próprio site vira um aparelho do Spotify ("Vinil de Natal") e toca a música.
+   Celular ou conta grátis: o vinil espelha o que está tocando no app do Spotify da pessoa. */
+let spClientId=localStorage.getItem("sp_client")||""; // cada pessoa cola o próprio Client ID na tela de configuração
+const SP_SCOPES="streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state user-read-currently-playing";
+const SP_REDIRECT=location.origin+location.pathname; // cadastre exatamente esta URL no painel do Spotify
+let spPlan="", src="off", spPlayer=null, spDevice=null, spPoll=0, spBase=0, spAt=0, lastArt="";
+const toast=m=>{ $("toast").textContent=m||""; };
+const tok={ get:()=>{ try{ return JSON.parse(localStorage.getItem("sp_tok")); }catch(_){ return null; } },
+  set:t=>localStorage.setItem("sp_tok",JSON.stringify(t)), clear:()=>localStorage.removeItem("sp_tok") };
+const b64url=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+
+async function spLogin(){
+  if(!spClientId) return openSetup();
+  const v=b64url(crypto.getRandomValues(new Uint8Array(48))), st=b64url(crypto.getRandomValues(new Uint8Array(12)));
+  const ch=b64url(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)));
+  localStorage.setItem("sp_pkce",JSON.stringify({v,st}));
+  location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({response_type:"code",client_id:spClientId,
+    scope:SP_SCOPES,redirect_uri:SP_REDIRECT,code_challenge_method:"S256",code_challenge:ch,state:st});
+}
+async function spTokenReq(body){
+  const r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},
+    body:new URLSearchParams({client_id:spClientId,...body})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){ const e=new Error(j.error_description||j.error||"token"); e.auth=true; throw e; }
+  const old=tok.get()||{}, t={access:j.access_token,refresh:j.refresh_token||old.refresh,exp:Date.now()+j.expires_in*1000};
+  tok.set(t); return t;
+}
+async function spToken(){
+  const t=tok.get(); if(!t){ const e=new Error("sem login"); e.auth=true; throw e; }
+  if(Date.now()<t.exp-60000) return t.access;
+  return (await spTokenReq({grant_type:"refresh_token",refresh_token:t.refresh})).access;
+}
+async function spApi(path,method="GET",body){
+  const r=await fetch("https://api.spotify.com/v1"+path,{method,
+    headers:{Authorization:"Bearer "+await spToken(),...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===204||r.status===202) return null;
+  const j=await r.json().catch(()=>null);
+  if(!r.ok){ const e=new Error((j&&j.error&&j.error.message)||r.status); e.status=r.status; if(r.status===401) e.auth=true; throw e; }
+  return j;
+}
+function spErr(e){
+  if(e.auth){ toast("Sua sessão do Spotify expirou, conecte de novo"); return spLogout(); }
+  toast(e.status===404?"Abra o Spotify e escolha uma música para tocar"
+    :e.status===403?"Controlar por aqui precisa do Spotify Premium":"Não deu certo, tente de novo");
+}
+
+/* mostra a faixa: capa da música (do single, quando existir), nome, artista e tempo */
+function setCover(url){ if(!url||url===lastArt) return; lastArt=url; showArt(url,"sp"); }
+const bestImg=imgs=>((imgs||[]).slice().sort((a,b)=>(b.width||0)-(a.width||0))[0]||{}).url;
+const coverCache=new Map(); let lastAlbum="";
+/* no Spotify a música não tem imagem própria: ela usa a capa do lançamento em que está.
+   Para mostrar a capa da música, procuramos o single com a mesma gravação (mesmo ISRC);
+   se a música nunca saiu como single, fica a capa do álbum. */
+const normName=n=>(n||"").toLowerCase().replace(/\s*[-–(\[].*$/,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+async function songCover(t){
+  if(t.type==="episode") return null;
+  const tid=(t.linked_from&&t.linked_from.id)||t.id||(t.uri||"").split(":")[2];
+  if(!tid) return null;
+  if(coverCache.has(tid)) return coverCache.get(tid);
+  let res=null;
+  try{
+    const tr=await spApi("/tracks/"+tid), artist=((tr.artists||[])[0]||{}).id;
+    const pick=a=>a&&{url:bestImg(a.images),uri:a.uri};
+    if(tr.album&&tr.album.album_type==="single") res=pick(tr.album);
+    const isSingle=x=>x&&x.album&&x.album.album_type==="single"&&bestImg(x.album.images)&&(x.artists||[]).some(a=>a.id===artist);
+    const oldest=list=>list.sort((a,b)=>(a.album.release_date||"").localeCompare(b.album.release_date||""))[0];
+    const isrc=tr.external_ids&&tr.external_ids.isrc;
+    if(!res&&isrc){ try{ const r=await spApi("/search?type=track&limit=20&market=from_token&q="+encodeURIComponent("isrc:"+isrc));
+      res=pick((oldest(((r&&r.tracks&&r.tracks.items)||[]).filter(isSingle))||{}).album); }catch(_){} }
+    if(!res){ try{ const q=`track:"${normName(tr.name)}" artist:"${((tr.artists||[])[0]||{}).name||""}"`;
+      const r=await spApi("/search?type=track&limit=20&market=from_token&q="+encodeURIComponent(q));
+      res=pick((oldest(((r&&r.tracks&&r.tracks.items)||[]).filter(x=>isSingle(x)&&normName(x.name)===normName(tr.name)))||{}).album); }catch(_){} }
+    if(!res) res=pick(tr.album);
+  }catch(_){}
+  if(res&&!res.url) res=null;
+  coverCache.set(tid,res); return res;
+}
+let lastTrack="";
+function spShow(t,pos,d,isPlaying){
+  if(t){
+    const tk=t.uri||t.id||t.name; if(lastTrack&&tk!==lastTrack&&isPlaying) swingArm(); lastTrack=tk;
+    $("title").textContent=t.name||"";
+    $("artist").textContent=(t.artists||[]).map(a=>a.name).join(", ")||(t.show&&t.show.name)||"";
+    setLabelText($("title").textContent,$("artist").textContent);
+    const imgs=(t.album&&t.album.images)||t.images||(t.show&&t.show.images)||[], fallback=bestImg(imgs);
+    const key=t.uri||t.id||fallback;
+    const [,kind,id]=((t.album&&t.album.uri)||(t.show&&t.show.uri)||t.uri||"").split(":");
+    if(id){ $("onsp").href=`https://open.spotify.com/${kind}/${id}`; $("onsp").hidden=false; }
+    if(key!==lastAlbum){ lastAlbum=key;
+      // pede a capa à API: no modo vídeo o player manda um quadro do clipe no lugar da capa
+      songCover(t).then(c=>{ if(key!==lastAlbum||src!=="sp") return; setCover((c&&c.url)||fallback);
+        // o link "Abrir no Spotify" leva ao lançamento da capa que está na tela
+        if(c&&c.uri){ const [,k,i]=c.uri.split(":"); $("onsp").href=`https://open.spotify.com/${k}/${i}`; } }); }
+  }
+  spBase=pos/1000; spAt=performance.now(); dur=d/1000; cur=spBase;
+  if(isPlaying!==playing){ playing=isPlaying; render(); }
+}
+setInterval(()=>{ if(src!=="sp") return;
+  cur=playing?Math.min(dur,spBase+(performance.now()-spAt)/1000):spBase;
+  $("bar").style.width=(dur?cur/dur*100:0)+"%"; },250);
+
+/* liga/desliga o modo Spotify */
+function spSetMode(on){
+  src=on?"sp":"off";
+  $("profDot").hidden=!on;
+  if(on){ playing=false; cur=0; dur=0; lastArt="";
+    clearArt(); lastAlbum=""; lastTrack=""; $("bar").style.width="0"; $("onsp").hidden=true;
+    $("title").textContent="Spotify"; $("artist").textContent="Conectando…"; render(); }
+}
+const mobile=()=>/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+
+async function spStart(){
+  let me;
+  try{ me=await spApi("/me"); }
+  catch(e){
+    if(e.auth||e.status===403){ toast(e.status===403?"Essa conta ainda não foi liberada neste app do Spotify":"Conecte o Spotify de novo"); return spLogout(); }
+    toast("Não deu para conectar o Spotify agora"); return showIdle();
+  }
+  spMe=me; setAvatar();
+  spSetMode(true);
+  // apps em modo de desenvolvimento podem não receber "product" do /me; sem ele, o próprio player descobre se é Premium
+  spPlan=me.product==="premium"?"Premium":(me.product==="free"||me.product==="open")?"Gratuito":"";
+  if(spPlan==="Gratuito") spMirror("Sem Premium o vinil mostra o que toca no seu Spotify");
+  else if(mobile()) spMirror("No celular o vinil mostra o que toca no seu app do Spotify");
+  else spLoadSDK();
+}
+
+/* Premium no computador: Web Playback SDK */
+function spLoadSDK(){
+  window.onSpotifyWebPlaybackSDKReady=()=>{
+    const p=spPlayer=new Spotify.Player({name:"Vinil de Natal",getOAuthToken:cb=>spToken().then(cb).catch(spErr),volume:.8});
+    p.addListener("ready",async({device_id})=>{ spPlan="Premium"; // o player só fica pronto em contas Premium
+      spDevice=device_id; $("title").textContent="Spotify conectado"; $("artist").textContent="Toque PLAY ou escolha uma música";
+      try{ const now=await spApi("/me/player").catch(()=>null);  // se já tocava em outro aparelho, a música passa pro vinil
+        await spApi("/me/player","PUT",{device_ids:[device_id],play:!!(now&&now.is_playing)}); }catch(_){}
+    });
+    p.addListener("not_ready",()=>{ spDevice=null; });
+    p.addListener("player_state_changed",s=>{ if(s&&src==="sp") spShow(s.track_window.current_track,s.position,s.duration,!s.paused); });
+    p.addListener("initialization_error",()=>{ p.disconnect(); spPlayer=null; spMirror("Este navegador não toca o Spotify; o vinil mostra o que toca no seu app"); });
+    p.addListener("account_error",()=>{ spPlan="Gratuito"; p.disconnect(); spPlayer=null; spMirror("Sem Premium o vinil mostra o que toca no seu Spotify"); });
+    p.addListener("authentication_error",()=>spErr({auth:true}));
+    p.addListener("autoplay_failed",()=>toast("Toque em PLAY para começar"));
+    p.connect();
+  };
+  if(window.Spotify) window.onSpotifyWebPlaybackSDKReady();
+  else{ const s=document.createElement("script"); s.src="https://sdk.scdn.co/spotify-player.js"; document.head.appendChild(s); }
+}
+
+/* celular / conta grátis: espelha o que toca no app do Spotify */
+async function spTick(){
+  clearTimeout(spPoll); if(src!=="sp"||spPlayer) return;
+  try{ const p=await spApi("/me/player?additional_types=episode");
+    if(p&&p.item) spShow(p.item,p.progress_ms||0,p.item.duration_ms||0,p.is_playing);
+    else if(playing){ playing=false; render(); }
+  }catch(e){ if(e.auth) return spErr(e); }
+  if(src==="sp"&&!spPlayer) spPoll=setTimeout(spTick,3000);
+}
+function spMirror(msg){ toast(msg); $("title").textContent="Spotify conectado"; $("artist").textContent="Dê play no app do Spotify"; spTick(); }
+
+async function spCmd(kind,arg){
+  const sdk=spPlayer&&spDevice;
+  if(sdk&&spPlayer.activateElement) spPlayer.activateElement(); // precisa rodar dentro do toque (autoplay)
+  if(kind==="seek"){ spBase=arg; spAt=performance.now(); }
+  try{
+    if(sdk){
+      if(kind==="toggle"){ const s=await spPlayer.getCurrentState(); if(s) await spPlayer.togglePlay(); else await spApi("/me/player/play?device_id="+spDevice,"PUT"); }
+      else if(kind==="next") await spPlayer.nextTrack();
+      else if(kind==="prev") await spPlayer.previousTrack();
+      else if(kind==="seek") await spPlayer.seek(Math.round(arg*1000));
+    }else{
+      if(kind==="toggle") await spApi("/me/player/"+(playing?"pause":"play"),"PUT");
+      else if(kind==="next") await spApi("/me/player/next","POST");
+      else if(kind==="prev") await spApi("/me/player/previous","POST");
+      else if(kind==="seek") await spApi("/me/player/seek?position_ms="+Math.round(arg*1000),"PUT");
+      spPoll=setTimeout(spTick,500);
+    }
+    toast();
+  }catch(e){ spErr(e); }
+}
+/* sem Spotify conectado: vinil parado e capa vazia */
+function showIdle(){ src="off"; playing=false; cur=0; dur=0; clearArt(); $("bar").style.width="0";
+  $("title").textContent="Conecte o Spotify"; $("artist").textContent="Toque no perfil para começar"; render(); }
+function idle(){ showIdle(); openSetup(); }
+function spLogout(){
+  tok.clear(); clearTimeout(spPoll);
+  if(spPlayer){ spPlayer.disconnect(); spPlayer=null; } spDevice=null; lastArt="";
+  $("onsp").hidden=true; spMe=null; spPlan=""; setAvatar();
+  spSetMode(false); showIdle();
+}
+/* perfil: conectar, ver a conta e sair ficam aqui */
+let spMe=null;
+const PERSON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.42 0-8 2.24-8 5v1.5c0 .83.67 1.5 1.5 1.5h13c.83 0 1.5-.67 1.5-1.5V19c0-2.76-3.58-5-8-5z"/></svg>';
+const SPOT_ICON=document.querySelector("#onsp svg").outerHTML;
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avatarUrl=()=>spMe&&spMe.images&&spMe.images.length?bestImg(spMe.images):"";
+function setAvatar(){ const u=avatarUrl(); $("profImg").hidden=!u; if(u) $("profImg").src=u; $("profIcon").style.display=u?"none":""; } // svg não obedece .hidden
+function renderProfile(){
+  const b=$("profBody"), on=src==="sp"&&spMe;
+  if(on){
+    const u=avatarUrl(), plan=spPlan?"Spotify "+spPlan:"Spotify";
+    const where=spPlayer?"Aqui, neste navegador":"No seu app do Spotify";
+    b.innerHTML=`<h2 id="profT">Seu perfil</h2>
+      <div class="pf">${u?`<img src="${esc(u)}" alt="">`:`<div class="ph">${PERSON}</div>`}<div><b>${esc(spMe.display_name||spMe.id)}</b><span>${esc(spMe.email||"")}</span></div></div>
+      <ul class="kv"><li><span>Conta</span><span>${plan}</span></li><li><span>A música toca</span><span>${where}</span></li>
+        <li><span>Client ID</span><span>•••• ${esc(spClientId.slice(-4))}<button class="lnk" id="pfCid">trocar</button></span></li></ul>
+      <button class="b3d wide" id="pfOut">Sair do Spotify</button>
+      <p class="fine">Este site não tem servidor e não coleta nada seu: o login fica só neste navegador. <button class="lnk" id="pfWipe">Apagar meus dados deste navegador</button> · <a href="/privacy.html" target="_blank" rel="noopener">Privacidade</a></p>`;
+    $("pfWipe").onclick=()=>{ closeProfile(); wipeAll(); };
+    $("pfOut").onclick=()=>{ closeProfile(); spLogout(); toast("Spotify desconectado"); };
+    $("pfCid").onclick=()=>{ closeProfile(); openSetup(); };
+  }else{
+    b.innerHTML=`<h2 id="profT">Perfil</h2>
+      <div class="pf"><div class="ph">${PERSON}</div><div><b>Você não está conectado</b><span>Conecte o Spotify para ver as capas dos seus álbuns girando no vinil.</span></div></div>
+      <button class="b3d wide" id="pfIn">${SPOT_ICON}Conectar Spotify</button>
+      ${spClientId?`<p class="fine">Client ID salvo: •••• ${esc(spClientId.slice(-4))}<button class="lnk" id="pfCid">trocar</button><button class="lnk" id="pfWipe">apagar</button></p>`:""}
+      <p class="fine"><a href="/privacy.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+`;
+    $("pfIn").onclick=()=>{ closeProfile(); spClientId?spLogin():openSetup(); };
+    if($("pfCid")) $("pfCid").onclick=()=>{ closeProfile(); openSetup(); };
+    if($("pfWipe")) $("pfWipe").onclick=()=>{ closeProfile(); wipeAll(); };
+  }
+}
+/* apaga tudo que este site guardou neste navegador (login, Client ID e dados temporários) */
+function wipeAll(){ spLogout(); ["sp_tok","sp_client","sp_pkce"].forEach(k=>localStorage.removeItem(k)); spClientId=""; toast("Seus dados foram apagados deste navegador"); }
+function openProfile(){ renderProfile(); $("profile").hidden=false; }
+function closeProfile(){ $("profile").hidden=true; }
+$("prof").onclick=openProfile;
+$("profX").onclick=closeProfile;
+$("profile").addEventListener("click",e=>{ if(e.target.id==="profile") closeProfile(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("profile").hidden) closeProfile(); });
+
+/* tela de configuração: explica como criar o próprio app no Spotify e guarda o Client ID só neste navegador */
+function openSetup(){ $("setupUri").textContent=SP_REDIRECT; $("cid").value=spClientId; $("setup").hidden=false; setTimeout(()=>$("cid").focus(),50); }
+function closeSetup(){ $("setup").hidden=true; }
+$("setupX").onclick=closeSetup;
+$("setup").addEventListener("click",e=>{ if(e.target.id==="setup") closeSetup(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("setup").hidden) closeSetup(); });
+$("copyUri").onclick=()=>{ navigator.clipboard&&navigator.clipboard.writeText(SP_REDIRECT).then(()=>{ $("copyUri").textContent="copiado!"; setTimeout(()=>$("copyUri").textContent="copiar",1500); }); };
+$("cidSave").onclick=()=>{ const v=$("cid").value.trim();
+  if(!/^[0-9a-f]{32}$/i.test(v)){ $("cid").focus(); $("cid").select(); toast("O Client ID tem 32 letras e números, copie de Settings no painel"); return; }
+  if(v!==spClientId) tok.clear();
+  spClientId=v; localStorage.setItem("sp_client",v); closeSetup(); spLogin(); };
+$("cid").addEventListener("keydown",e=>{ if(e.key==="Enter") $("cidSave").click(); });
+
+/* volta do login do Spotify (?code=...) ou sessão salva */
+async function spBoot(){
+  const q=new URLSearchParams(location.search);
+  if(!spClientId&&!q.has("code")) tok.clear(); // sessão antiga sem Client ID salvo
+  if(q.has("code")||q.has("error")){
+    history.replaceState(null,"",SP_REDIRECT);
+    let p={}; try{ p=JSON.parse(localStorage.getItem("sp_pkce"))||{}; }catch(_){}
+    localStorage.removeItem("sp_pkce");
+    if(q.get("error")){ const den=q.get("error")==="access_denied"; toast(den?"Login no Spotify cancelado":"Não deu para entrar no Spotify, confira o Client ID e o Redirect URI"); return idle(); }
+    if(!p.v||q.get("state")!==p.st){ toast("O login do Spotify expirou, tente de novo"); return idle(); }
+    try{ await spTokenReq({grant_type:"authorization_code",code:q.get("code"),redirect_uri:SP_REDIRECT,code_verifier:p.v}); }
+    catch(_){ toast("Não deu para entrar no Spotify, confira o Client ID e o Redirect URI"); return idle(); }
+  }
+  if(tok.get()) spStart(); else idle();
+}
+
+setArm(A_REST); spBoot();
+</script>
+</body>
+</html>
